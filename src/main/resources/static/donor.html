@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Nadu Blood Donation Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f5f5f5;
+        }
+
+        /* Header & Navigation */
+        .top-bar {
+            background: #8b0000;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-section img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .logo-section h1 {
+            color: #8b0000;
+            font-size: 24px;
+        }
+
+        nav {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: transparent;
+            color: #333;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover {
+            background: #8b0000;
+            color: white;
+        }
+
+        .nav-btn.active {
+            background: #8b0000;
+            color: white;
+        }
+
+        .btn-primary {
+            background: #8b0000 !important;
+            color: white !important;
+            padding: 10px 25px !important;
+            border-radius: 25px !important;
+        }
+
+        .btn-primary:hover {
+            background: #660000 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(139, 0, 0, 0.85), rgba(139, 0, 0, 0.85)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%23dc2626" width="1200" height="400"/></svg>');
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-hero.red {
+            background: white;
+            color: #8b0000;
+        }
+
+        .btn-hero.white {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: white;
+            padding: 60px 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            margin-top: -30px;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #8b0000, #660000);
+            color: white;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 18px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Page Content */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Blood Groups Section */
+        .blood-groups-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            color: #8b0000;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #8b0000;
+        }
+
+        .blood-groups {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 20px;
+        }
+
+        .blood-group-card {
+            background: linear-gradient(135deg, #8b0000, #660000);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 36px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .blood-group-card:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 20px rgba(139, 0, 0, 0.4);
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-left: 5px solid #8b0000;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .benefit-card h3 {
+            color: #8b0000;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .benefit-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefit-card li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .benefit-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #8b0000;
+            font-weight: bold;
+        }
+
+        /* Form Styles */
+        .form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #8b0000;
+            box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+        }
+
+        .btn {
+            padding: 15px 40px;
+            background: #8b0000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: #660000;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Request Cards */
+        .request-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .request-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-left: 5px solid #8b0000;
+            transition: all 0.3s;
+        }
+
+        .request-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .blood-badge {
+            background: #8b0000;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .urgent-badge {
+            background: #ff4444;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .request-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .detail-item {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-section select {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        /* Notification Styles */
+        .notification-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border-left: 5px solid #8b0000;
+            position: relative;
+        }
+
+        .notification-card.unread {
+            background: #fff5f5;
+            border-left-width: 8px;
+        }
+
+        .notification-card.unread::before {
+            content: 'NEW';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4444;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .notification-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-small {
+            padding: 8px 20px;
+            font-size: 14px;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #8b0000;
+            border: 2px solid #8b0000;
+        }
+
+        .btn-outline:hover {
+            background: #8b0000;
+            color: white;
+        }
+
+        /* News Cards */
+        .news-grid {
+            display: grid;
+            gap: 25px;
+        }
+
+        .news-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .news-card h3 {
+            color: #8b0000;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .news-meta {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* User Info Bar */
+        .user-info-bar {
+            background: linear-gradient(135deg, #8b0000, #660000);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .user-info-bar.active {
+            display: flex;
+        }
+
+        .notification-badge {
+            background: #ff4444;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #8b0000;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+    <script>
+        // Tamil Nadu Districts and Cities
+        const tnDistricts = {
+            "Chennai": ["Adyar", "Anna Nagar", "T. Nagar", "Velachery", "Tambaram", "Mylapore", "Nungambakkam"],
+            "Coimbatore": ["RS Puram", "Gandhipuram", "Peelamedu", "Saravanampatti", "Singanallur", "Podanur"],
+            "Madurai": ["Anna Nagar", "K. Pudur", "Villapuram", "Goripalayam", "Thirunagar", "Pasumalai"],
+            "Tiruchirappalli": ["Srirangam", "Thillai Nagar", "K.K. Nagar", "Cantonment", "Palpannai"],
+            "Salem": ["New Bus Stand", "Hasthampatti", "Meyyanur", "Ammapet", "Shevapet", "Suramangalam"],
+            "Tirunelveli": ["Palayamkottai", "Vannarpettai", "Melapalayam", "High Ground", "Town"],
+            "Tiruppur": ["Kumaran Road", "Avinashi Road", "Kangayam Road", "Veerapandi", "Nallur"],
+            "Erode": ["Perundurai Road", "Rangampalayam", "Karungalpalayam", "Veerappanchatram"],
+            "Vellore": ["Gandhinagar", "Sathuvachari", "Kosapet", "Officer Line", "Thottapalayam"],
+            "Thanjavur": ["Medical College Road", "Gandhi Road", "South Main Street", "Poondi"],
+            "Dindigul": ["Palani Road", "Begambur", "Chatrapatti", "Old Town"],
+            "Cuddalore": ["Manjakuppam", "Thirupapuliyur", "Devanampattinam"],
+            "Kanchipuram": ["Chengalpattu", "Tambaram", "Madurantakam"],
+            "Karur": ["Thanthonimalai", "Jawahar Bazaar", "Kovai Road"],
+            "Nagapattinam": ["Velankanni", "Mayiladuthurai", "Sirkali"],
+            "Namakkal": ["Mohanur", "Tiruchengode", "Rasipuram"],
+            "Pudukkottai": ["Aranthangi", "Alangudi", "Gandarvakottai"],
+            "Ramanathapuram": ["Paramakudi", "Mudukulathur", "Rameswaram"],
+            "Sivaganga": ["Karaikudi", "Devakottai", "Manamadurai"],
+            "Thoothukudi": ["Kovilpatti", "Ottapidaram", "Srivaikundam"],
+            "Tiruvallur": ["Poonamallee", "Avadi", "Tiruttani"],
+            "Tiruvannamalai": ["Arani", "Cheyyar", "Polur"],
+            "Tiruvarur": ["Mannargudi", "Nannilam", "Valangaiman"],
+            "Vellore": ["Arcot", "Ranipet", "Gudiyatham"],
+            "Viluppuram": ["Tindivanam", "Kallakurichi", "Gingee"]
+        };
+
+        // Local storage simulation (Replace with actual API calls for production)
+        let users = JSON.parse(localStorage.getItem('users') || '[]');
+        let currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+        let requests = JSON.parse(localStorage.getItem('requests') || '[]');
+        let notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+
+        // Show specific page
+        function showPage(pageId, element) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            const page = document.getElementById(pageId);
+            if (page) page.classList.add('active');
+            
+            if (element) element.classList.add('active');
+
+            if (pageId === 'donors' && currentUser) {
+                displayDonorDashboard();
+            }
+            if (pageId === 'notifications' && currentUser) {
+                displayNotifications();
+            }
+        }
+
+        // Initialize district dropdowns
+        function initializeDistricts() {
+            const districtSelects = ['signupDistrict', 'reqDistrict', 'filterDistrict'];
+            districtSelects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                if (select && select.options.length === 1) {
+                    Object.keys(tnDistricts).sort().forEach(district => {
+                        const option = document.createElement('option');
+                        option.value = district;
+                        option.textContent = district;
+                        select.appendChild(option);
+                    });
+                }
+            });
+        }
+
+        // Update cities based on district selection
+        function updateCities(district, citySelectId) {
+            const citySelect = document.getElementById(citySelectId);
+            citySelect.innerHTML = '<option value="">Select City/Town</option>';
+            
+            if (district && tnDistricts[district]) {
+                tnDistricts[district].forEach(city => {
+                    const option = document.createElement('option');
+                    option.value = city;
+                    option.textContent = city;
+                    citySelect.appendChild(option);
+                });
+            }
+        }
+
+        // Handle signup
+        function handleSignup(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value;
+            const phone = document.getElementById('signupPhone').value;
+            const bloodGroup = document.getElementById('signupBloodGroup').value;
+            const district = document.getElementById('signupDistrict').value;
+            const city = document.getElementById('signupCity').value;
+            const password = document.getElementById('signupPassword').value;
+
+            if (users.find(u => u.phone === phone)) {
+                showAlert('signupAlert', 'Phone number already registered! Please login.', 'error');
+                return;
+            }
+
+            const user = { name, phone, bloodGroup, district, city, password, joinDate: new Date().toISOString() };
+            users.push(user);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            showAlert('signupAlert', '✅ Registration successful! Redirecting to login...', 'success');
+            setTimeout(() => {
+                e.target.reset();
+                showPage('login');
+            }, 2000);
+            updateStats();
+        }
+
+        // Handle login
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const phone = document.getElementById('loginPhone').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const user = users.find(u => u.phone === phone && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                updateAuthUI();
+                showAlert('loginAlert', '✅ Login successful! Welcome back ' + user.name, 'success');
+                setTimeout(() => {
+                    e.target.reset();
+                    showPage('home');
+                }, 1500);
+            } else {
+                showAlert('loginAlert', '❌ Invalid phone number or password!', 'error');
+            }
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                currentUser = null;
+                localStorage.removeItem('currentUser');
+                updateAuthUI();
+                showPage('home');
+            }
+        }
+
+        // Update authentication UI
+        function updateAuthUI() {
+            const isLoggedIn = currentUser !== null;
+            
+            document.getElementById('loginBtn').classList.toggle('hidden', isLoggedIn);
+            document.getElementById('signupBtn').classList.toggle('hidden', isLoggedIn);
+            document.getElementById('logoutBtn').classList.toggle('hidden', !isLoggedIn);
+            document.getElementById('donorPageBtn').classList.toggle('hidden', !isLoggedIn);
+            document.getElementById('notifBtn').classList.toggle('hidden', !isLoggedIn);
+            
+            const userInfo = document.getElementById('userInfo');
+            if (isLoggedIn) {
+                userInfo.innerHTML = `
+                    <div>
+                        <strong>👤 ${currentUser.name}</strong> | 
+                        🩸 ${currentUser.bloodGroup} | 
+                        📍 ${currentUser.city}, ${currentUser.district}
+                    </div>
+                `;
+                userInfo.classList.add('active');
+                updateNotificationCount();
+            } else {
+                userInfo.classList.remove('active');
+            }
+        }
+
+        // Handle blood request
+        function handleRequest(e) {
+            e.preventDefault();
+            
+            const request = {
+                id: Date.now(),
+                name: document.getElementById('reqName').value,
+                phone: document.getElementById('reqPhone').value,
+                bloodGroup: document.getElementById('reqBloodGroup').value,
+                district: document.getElementById('reqDistrict').value,
+                city: document.getElementById('reqCity').value,
+                landmark: document.getElementById('reqLandmark').value,
+                hospital: document.getElementById('reqHospital').value,
+                details: document.getElementById('reqDetails').value,
+                date: new Date().toLocaleString(),
+                timestamp: Date.now()
+            };
+
+            requests.push(request);
+            localStorage.setItem('requests', JSON.stringify(requests));
+
+            notifyMatchingDonors(request);
+
+            showAlert('requestAlert', '✅ Blood request submitted successfully! Matching donors will be notified.', 'success');
+            e.target.reset();
+            updateStats();
+        }
+
+        // Notify matching donors
+        function notifyMatchingDonors(request) {
+            let notifiedCount = 0;
+            users.forEach(user => {
+                if (user.bloodGroup === request.bloodGroup && user.district === request.district) {
+                    const notification = {
+                        id: Date.now() + Math.random(),
+                        donorPhone: user.phone,
+                        requestId: request.id,
+                        message: `🚨 Urgent: ${request.bloodGroup} blood needed in ${request.city}, ${request.district}`,
+                        request: request,
+                        date: new Date().toLocaleString(),
+                        read: false,
+                        timestamp: Date.now()
+                    };
+                    notifications.push(notification);
+                    notifiedCount++;
+                }
+            });
+            localStorage.setItem('notifications', JSON.stringify(notifications));
+            console.log(`Notified ${notifiedCount} donors`);
+        }
+
+        // Display donor dashboard
+        function displayDonorDashboard() {
+            if (!currentUser) return;
+
+            const donorInfo = document.getElementById('donorInfo');
+            donorInfo.innerHTML = `
+                <div class="user-info-bar active">
+                    <div>
+                        <strong>Your Profile:</strong> ${currentUser.bloodGroup} Donor | 
+                        ${currentUser.city}, ${currentUser.district}
+                    </div>
+                    <div>
+                        Member since ${new Date(currentUser.joinDate).toLocaleDateString()}
+                    </div>
+                </div>
+            `;
+
+            initializeDistricts();
+            filterRequests();
+        }
+
+        // Filter and display requests
+        function filterRequests() {
+            if (!currentUser) return;
+
+            const filterDistrict = document.getElementById('filterDistrict').value;
+            const filterBlood = document.getElementById('filterBlood').value;
+
+            let filteredRequests = requests.filter(req => {
+                const districtMatch = filterDistrict === 'all' || req.district === filterDistrict;
+                const bloodMatch = filterBlood === 'all' || req.bloodGroup === filterBlood;
+                return districtMatch && bloodMatch;
+            });
+
+            // Sort by most recent
+            filteredRequests.sort((a, b) => b.timestamp - a.timestamp);
+
+            const donorRequests = document.getElementById('donorRequests');
+            
+            if (filteredRequests.length === 0) {
+                donorRequests.innerHTML = '<div class="request-card"><p>No blood requests found matching the selected filters.</p></div>';
+                return;
+            }
+
+            donorRequests.innerHTML = filteredRequests.map(req => {
+                const isUrgent = (Date.now() - req.timestamp) < 86400000; // Less than 24 hours
+                const matchesProfile = req.bloodGroup === currentUser.bloodGroup && req.district === currentUser.district;
+                
+                return `
+                    <div class="request-card" style="${matchesProfile ? 'border-left-color: #ff4444; border-left-width: 8px;' : ''}">
+                        <div class="request-header">
+                            <span class="blood-badge">${req.bloodGroup}</span>
+                            ${isUrgent ? '<span class="urgent-badge">URGENT</span>' : ''}
+                            ${matchesProfile ? '<span class="urgent-badge" style="background: #28a745;">MATCHED</span>' : ''}
+                        </div>
+                        <h3 style="color: #8b0000; margin: 15px 0;">Patient: ${req.name}</h3>
+                        <div class="request-details">
+                            <div class="detail-item">
+                                <div class="detail-label">📱 Contact</div>
+                                <div class="detail-value">${req.phone}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">📍 Location</div>
+                                <div class="detail-value">${req.city}, ${req.district}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">🏥 Hospital</div>
+                                <div class="detail-value">${req.hospital}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">📌 Landmark</div>
+                                <div class="detail-value">${req.landmark}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">📅 Posted</div>
+                                <div class="detail-value">${req.date}</div>
+                            </div>
+                        </div>
+                        ${req.details ? `<p style="margin-top: 15px; padding: 10px; background: #fff5f5; border-radius: 5px;"><strong>Details:</strong> ${req.details}</p>` : ''}
+                        <div class="notification-actions">
+                            <a href="tel:${req.phone}" class="btn btn-small">📞 Call Now</a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Display notifications
+        function displayNotifications() {
+            if (!currentUser) return;
+
+            const userNotifications = notifications
+                .filter(n => n.donorPhone === currentUser.phone)
+                .sort((a, b) => b.timestamp - a.timestamp);
+
+            const notificationsList = document.getElementById('notificationsList');
+
+            if (userNotifications.length === 0) {
+                notificationsList.innerHTML = '<div class="notification-card"><p>📭 No notifications yet. You will be notified when blood requests match your profile.</p></div>';
+                return;
+            }
+
+            notificationsList.innerHTML = userNotifications.map(notif => `
+                <div class="notification-card ${notif.read ? '' : 'unread'}">
+                    <h4 style="color: #8b0000; margin-bottom: 15px;">${notif.message}</h4>
+                    <div class="request-details">
+                        <div class="detail-item">
+                            <div class="detail-label">👤 Patient</div>
+                            <div class="detail-value">${notif.request.name}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">📱 Contact</div>
+                            <div class="detail-value">${notif.request.phone}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">🏥 Hospital</div>
+                            <div class="detail-value">${notif.request.hospital}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">📍 Location</div>
+                            <div class="detail-value">${notif.request.city}, ${notif.request.district}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">📅 Received</div>
+                            <div class="detail-value">${notif.date}</div>
+                        </div>
+                    </div>
+                    <div class="notification-actions">
+                        <a href="tel:${notif.request.phone}" class="btn btn-small">📞 Call Patient</a>
+                        ${!notif.read ? `<button class="btn btn-small btn-outline" onclick="markAsRead(${notif.id})">✓ Mark as Read</button>` : '<span style="color: #28a745; font-weight: bold;">✓ Read</span>'}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Mark notification as read
+        function markAsRead(notifId) {
+            notifications = notifications.map(n => 
+                n.id === notifId ? {...n, read: true} : n
+            );
+            localStorage.setItem('notifications', JSON.stringify(notifications));
+            displayNotifications();
+            updateNotificationCount();
+        }
+
+        // Update notification count badge
+        function updateNotificationCount() {
+            if (!currentUser) return;
+            
+            const unreadCount = notifications.filter(n => 
+                n.donorPhone === currentUser.phone && !n.read
+            ).length;
+            
+            const notifCount = document.getElementById('notifCount');
+            const notifBadge = document.querySelector('.notification-badge');
+            
+            if (unreadCount > 0) {
+                notifCount.textContent = unreadCount;
+                notifBadge.classList.remove('hidden');
+            } else {
+                notifBadge.classList.add('hidden');
+            }
+        }
+
+        // Update statistics on home page
+        function updateStats() {
+            document.getElementById('totalDonors').textContent = users.length;
+            document.getElementById('totalRequests').textContent = requests.length;
+        }
+
+        // Show alert message
+        function showAlert(containerId, message, type) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDistricts();
+            updateAuthUI();
+            updateStats();
+        });
+    </script>
+</head>
+<body>
+    <div class="top-bar">
+        🩸 Save Lives - Donate Blood Today | Emergency Helpline: 104 | Tamil Nadu Blood Bank
+    </div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div style="width: 50px; height: 50px; background: #8b0000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white;">🩸</div>
+                <div>
+                    <h1>TN Blood Portal</h1>
+                    <p style="font-size: 12px; color: #666;">Connecting Donors & Receivers</p>
+                </div>
+            </div>
+            <nav>
+                <button class="nav-btn active" onclick="showPage('home', this)">Home</button>
+                <button class="nav-btn" onclick="showPage('request', this)">Request Blood</button>
+                <button class="nav-btn hidden" id="donorPageBtn" onclick="showPage('donors', this)">My Dashboard</button>
+                <button class="nav-btn hidden" id="notifBtn" onclick="showPage('notifications', this)">
+                    Notifications <span class="notification-badge hidden" id="notifCount">0</span>
+                </button>
+                <button class="nav-btn" onclick="showPage('news', this)">News & Info</button>
+                <button class="nav-btn btn-primary" onclick="showPage('login', this)" id="loginBtn">Login</button>
+                <button class="nav-btn btn-primary" onclick="showPage('signup', this)" id="signupBtn">Register</button>
+                <button class="nav-btn btn-primary hidden" onclick="logout()" id="logoutBtn">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="user-info-bar" id="userInfo"></div>
+
+    <!-- HOME PAGE -->
+    <div class="page active" id="home">
+        <div class="hero">
+            <h2>Every Drop Counts, Every Donor Matters</h2>
+            <p>Join Tamil Nadu's largest blood donation network and save lives today</p>
+            <div class="hero-buttons">
+                <button class="btn-hero red" onclick="showPage('request', this)">Request Blood</button>
+                <button class="btn-hero white" onclick="showPage('signup', this)">Become a Donor</button>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalDonors">0</div>
+                    <div class="stat-label">Registered Donors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalRequests">0</div>
+                    <div class="stat-label">Active Requests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">38</div>
+                    <div class="stat-label">Districts Covered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Service Available</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="blood-groups-section">
+                <h2 class="section-title">Blood Groups We Serve</h2>
+                <div class="blood-groups">
+                    <div class="blood-group-card">A+</div>
+                    <div class="blood-group-card">A-</div>
+                    <div class="blood-group-card">B+</div>
+                    <div class="blood-group-card">B-</div>
+                    <div class="blood-group-card">AB+</div>
+                    <div class="blood-group-card">AB-</div>
+                    <div class="blood-group-card">O+</div>
+                    <div class="blood-group-card">O-</div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Why Donate Blood?</h2>
+            <div class="benefits-section">
+                <div class="benefit-card">
+                    <h3>🫀 Health Benefits</h3>
+                    <ul>
+                        <li>Reduces risk of heart disease</li>
+                        <li>Burns calories effectively</li>
+                        <li>Stimulates blood cell production</li>
+                        <li>Free health checkup included</li>
+                    </ul>
+                </div>
+                <div class="benefit-card">
+                    <h3>💪 Physical Benefits</h3>
+                    <ul>
+                        <li>Maintains healthy iron levels</li>
+                        <li>Improves cardiovascular health</li>
+                        <li>Regular health monitoring</li>
+                        <li>Boosts overall wellness</li>
+                    </ul>
+                </div>
+                <div class="benefit-card">
+                    <h3>❤️ Social Impact</h3>
+                    <ul>
+                        <li>Save up to 3 lives per donation</li>
+                        <li>Help accident victims</li>
+                        <li>Support surgery patients</li>
+                        <li>Make a real difference</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div class="page" id="login">
+        <div class="container">
+            <div class="form-container">
+                <h2 class="section-title">Donor Login</h2>
+                <div id="loginAlert"></div>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>📱 Phone Number</label>
+                        <input type="tel" id="loginPhone" pattern="[0-9]{10}" required placeholder="Enter 10-digit mobile number">
+                    </div>
+                    <div class="form-group">
+                        <label>🔒 Password</label>
+                        <input type="password" id="loginPassword" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn">Login to Dashboard</button>
+                </form>
+                <p style="margin-top: 20px; text-align: center;">
+                    New donor? <a href="#" onclick="event.preventDefault(); showPage('signup', this)" style="color: #8b0000; font-weight: bold;">Register here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNUP PAGE -->
+    <div class="page" id="signup">
+        <div class="container">
+            <div class="form-container">
+                <h2 class="section-title">Donor Registration</h2>
+                <div id="signupAlert"></div>
+                <form onsubmit="handleSignup(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>👤 Full Name</label>
+                            <input type="text" id="signupName" required placeholder="Enter full name">
+                        </div>
+                        <div class="form-group">
+                            <label>📱 Phone Number</label>
+                            <input type="tel" id="signupPhone" pattern="[0-9]{10}" required placeholder="10-digit mobile">
+                        </div>
+                        <div class="form-group">
+                            <label>🩸 Blood Group</label>
+                            <select id="signupBloodGroup" required>
+                                <option value="">Select Blood Group</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>📍 District</label>
+                            <select id="signupDistrict" required onchange="updateCities(this.value, 'signupCity')">
+                                <option value="">Select District</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>🏙️ City/Town</label>
+                            <select id="signupCity" required>
+                                <option value="">Select City/Town</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>🔒 Password</label>
+                            <input type="password" id="signupPassword" minlength="6" required placeholder="Min 6 characters">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Register as Donor</button>
+                </form>
+                <p style="margin-top: 20px; text-align: center;">
+                    Already registered? <a href="#" onclick="event.preventDefault(); showPage('login', this)" style="color: #8b0000; font-weight: bold;">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BLOOD REQUEST PAGE -->
+    <div class="page" id="request">
+        <div class="container">
+            <div class="form-container">
+                <h2 class="section-title">Submit Blood Request</h2>
+                <div id="requestAlert"></div>
+                <form onsubmit="handleRequest(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>👤 Patient Name</label>
+                            <input type="text" id="reqName" required placeholder="Enter patient name">
+                        </div>
+                        <div class="form-group">
+                            <label>📱 Contact Number</label>
+                            <input type="tel" id="reqPhone" pattern="[0-9]{10}" required placeholder="10-digit mobile">
+                        </div>
+                        <div class="form-group">
+                            <label>🩸 Blood Group Required</label>
+                            <select id="reqBloodGroup" required>
+                                <option value="">Select Blood Group</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>📍 District</label>
+                            <select id="reqDistrict" required onchange="updateCities(this.value, 'reqCity')">
+                                <option value="">Select District</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>🏙️ City/Town</label>
+                            <select id="reqCity" required>
+                                <option value="">Select City/Town</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>📌 Landmark</label>
+                            <input type="text" id="reqLandmark" required placeholder="Nearby landmark">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>🏥 Hospital Name</label>
+                            <input type="text" id="reqHospital" required placeholder="Hospital name">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>📝 Additional Details</label>
+                            <textarea id="reqDetails" rows="3" placeholder="Emergency details, urgency level, etc."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Submit Blood Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
